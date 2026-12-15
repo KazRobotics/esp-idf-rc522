@@ -362,3 +362,13 @@ inline esp_err_t rc522_pcd_clear_bits(const rc522_handle_t rc522, rc522_pcd_regi
 
     return rc522_pcd_write(rc522, addr, value & (~bits));
 }
+
+inline esp_err_t rc522_pcd_enable_softpd(const rc522_handle_t rc522)
+{
+    return rc522_pcd_set_bits(rc522, RC522_PCD_COMMAND_REG, RC522_PCD_POWER_DOWN_BIT);
+}
+
+inline esp_err_t rc522_pcd_disable_softpd(const rc522_handle_t rc522)
+{
+    return rc522_pcd_set_bits(rc522, RC522_PCD_COMMAND_REG, RC522_PCD_POWER_DOWN_BIT);
+}
